@@ -1,0 +1,28 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+
+# Azure creates the admin user specified by Terraform (admin_username).
+
+packages:
+  - htop
+  - jq
+  - git
+  - tmux
+  - python3-pip
+  - kali-linux-default
+  - kali-tools-information-gathering
+  - kali-tools-vulnerability
+  - kali-tools-web
+
+write_files:
+  - path: /etc/motd
+    permissions: '0644'
+    content: |
+      ======================================================
+      Welcome to your Kali Linux Offensive Lab (AUTHORIZED USE ONLY)
+      Review ROE before any testing. Targets must be owned/authorized.
+      ======================================================
+
+runcmd:
+  - [ bash, -lc, "echo 'Cloud-init provisioning complete.'"]

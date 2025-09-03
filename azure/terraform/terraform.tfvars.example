@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars and fill values
+
+# Your public IP in CIDR format (required; limits SSH)
+my_ip_cidr        = "1.2.3.4/32"
+
+# Kali marketplace URN (discover via azure/scripts/discover-kali-image.sh)
+# Example: "kali-linux:kali:kali-rolling:2024.4.0"
+kali_image_urn    = "publisher:offer:sku:version"
+
+# Optional overrides
+# admin_username      = "kaliadmin"
+# ssh_public_key_path = "~/.ssh/kali-lab-key.pub"
+# location            = "eastus"
+# vm_size             = "Standard_D2s_v5"
+# create_public_ip    = false

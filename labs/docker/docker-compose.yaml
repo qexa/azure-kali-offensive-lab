@@ -1,0 +1,38 @@
+version: '3.8'
+
+networks:
+  kali-targets:
+    driver: bridge
+    name: kali-targets
+
+volumes:
+  dvwa-vol:
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: dvwa-lab
+    restart: unless-stopped
+    networks: [kali-targets]
+    volumes:
+      - dvwa-vol:/var/www/html/hackable/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/login.php >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    ports:
+      - "127.0.0.1:8080:80"
+
+  juice-shop:
+    image: ghcr.io/juice-shop/juice-shop:latest
+    container_name: juice-shop-lab
+    restart: unless-stopped
+    networks: [kali-targets]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    ports:
+      - "127.0.0.1:3000:3000"
